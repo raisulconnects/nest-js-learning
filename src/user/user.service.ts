@@ -1,0 +1,54 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import type { user } from './Types/user.interface.js';
+
+@Injectable()
+export class UserService {
+  private users: user[] = [
+    {
+      id: 1,
+      name: 'Raisul',
+      role: 'Software Engineer',
+    },
+    {
+      id: 2,
+      name: 'Elon Mask',
+      role: 'CEO',
+    },
+    {
+      id: 3,
+      name: 'Mr Beast',
+      role: 'Youtuber',
+    },
+  ];
+
+  getAllUsers() {
+    return this.users;
+  }
+
+  getUserWitById(id: number) {
+    // console.log('From getUserWitById - ID is: ', id)
+
+    const res = this.users.find((user) => user.id === id);
+    // console.log(res)
+
+    if (!res) {
+      throw new NotFoundException('User with that id not found');
+    }
+
+    return res;
+  }
+
+  createNewUser(data: user) {
+    // console.log("Inside the Service: createNewUser",data);
+    this.users.push({
+      ...data,
+      id: this.idFinder(),
+    });
+    return 'Data Created';
+  }
+
+  private idFinder() {
+    const length = this.users.length + 1;
+    return length;
+  }
+}
