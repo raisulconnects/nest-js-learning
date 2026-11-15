@@ -47,8 +47,23 @@ export class UserService {
     return 'Data Created';
   }
 
+  deleteUser(id: number) {
+    const findId = this.users.find((user) => user.id === id);
+
+    if (!findId) {
+      throw new NotFoundException('This user was not found');
+    }
+
+    const newArr = this.users.filter((user) => user.id !== id);
+
+    this.users = newArr;
+    return 'User Deleted!';
+  }
+
   private idFinder() {
-    const length = this.users.length + 1;
-    return length;
+    const lenght = Math.max(...this.users.map((user) => user.id)) + 1;
+
+    // const length = this.users.length + 1;
+    return lenght;
   }
 }

@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+} from '@nestjs/common';
 import { UserService } from './user.service.js';
 import type { user } from './Types/user.interface.js';
 
@@ -10,16 +18,20 @@ export class UserController {
   getAllUsers() {
     return this.userService.getAllUsers();
   }
- 
 
   @Get(':id')
-  getUserWitById(@Param('id', ParseIntPipe) id: number){
+  getUserWitById(@Param('id', ParseIntPipe) id: number) {
     return this.userService.getUserWitById(id);
   }
 
   @Post()
-  createNewUser(@Body() data: user){
+  createNewUser(@Body() data: user) {
     // console.log(data);
     return this.userService.createNewUser(data);
+  }
+
+  @Delete(':id')
+  deleteUser(@Param('id', ParseIntPipe) id: number) {
+    return this.userService.deleteUser(id);
   }
 }
