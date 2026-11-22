@@ -21,11 +21,11 @@ export class UserService {
     },
   ];
 
-  getAllUsers() {
+  getAllUsers(): user[] {
     return this.users;
   }
 
-  getUserWitById(id: number) {
+  getUserWitById(id: number): user {
     // console.log('From getUserWitById - ID is: ', id)
 
     const res = this.users.find((user) => user.id === id);
@@ -38,7 +38,7 @@ export class UserService {
     return res;
   }
 
-  createNewUser(data: user) {
+  createNewUser(data: user): string {
     // console.log("Inside the Service: createNewUser",data);
     this.users.push({
       ...data,
@@ -47,7 +47,7 @@ export class UserService {
     return 'Data Created';
   }
 
-  deleteUser(id: number) {
+  deleteUser(id: number): string {
     const findId = this.users.find((user) => user.id === id);
 
     if (!findId) {
@@ -60,7 +60,12 @@ export class UserService {
     return 'User Deleted!';
   }
 
-  private idFinder() {
+  updateUser(id: number, data: user): user {
+    this.users[id - 1] = { ...data, id: id };
+    return this.users[id - 1];
+  }
+
+  private idFinder(): number {
     const lenght = Math.max(...this.users.map((user) => user.id)) + 1;
 
     // const length = this.users.length + 1;
