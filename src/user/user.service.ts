@@ -1,5 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { user } from './Types/user.interface.js';
+import { createUserDto } from './dto/create-user.dto.js';
+import { UpdateUserDTO } from './dto/update-user.dto.js';
 
 @Injectable()
 export class UserService {
@@ -38,7 +40,7 @@ export class UserService {
     return res;
   }
 
-  createNewUser(data: user): string {
+  createNewUser(data: createUserDto): string {
     // console.log("Inside the Service: createNewUser",data);
     this.users.push({
       ...data,
@@ -60,9 +62,24 @@ export class UserService {
     return 'User Deleted!';
   }
 
-  updateUser(id: number, data: user): user {
-    this.users[id - 1] = { ...data, id: id };
-    return this.users[id - 1];
+  updateUser(id: number, data: UpdateUserDTO): user {
+    const findUserObj = this.users.find((user) => user.id === id);
+
+    if (!findUserObj) {
+      throw new NotFoundException('User with that id not found');
+    }
+
+    const userIndex = this.users.findIndex((user) => user.id === id);
+
+    const updatedUser: user = {
+      ...findUserObj,
+      ...data,
+      id,
+    };
+
+    this.users[userIndex] = updatedUser;
+
+    return updatedUser;
   }
 
   private idFinder(): number {

@@ -9,7 +9,9 @@ import {
   Post,
 } from '@nestjs/common';
 import { UserService } from './user.service.js';
-import type { user } from './Types/user.interface.js';
+// import type { user } from './Types/user.interface.js';
+import { createUserDto } from './dto/create-user.dto.js';
+import { UpdateUserDTO } from './dto/update-user.dto.js';
 
 @Controller('user')
 export class UserController {
@@ -26,7 +28,7 @@ export class UserController {
   }
 
   @Post()
-  createNewUser(@Body() data: user) {
+  createNewUser(@Body() data: createUserDto) {
     // console.log(data);
     return this.userService.createNewUser(data);
   }
@@ -37,7 +39,10 @@ export class UserController {
   }
 
   @Patch(':id')
-  updateUser(@Param('id', ParseIntPipe) id: number, @Body() data: user) {
+  updateUser(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() data: UpdateUserDTO,
+  ) {
     return this.userService.updateUser(id, data);
   }
 }
