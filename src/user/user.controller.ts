@@ -9,7 +9,7 @@ import {
   Post,
 } from '@nestjs/common';
 import { UserService } from './user.service.js';
-// import type { user } from './Types/user.interface.js';
+import type { user } from './Types/user.interface.js';
 import { createUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDTO } from './dto/update-user.dto.js';
 
@@ -18,18 +18,19 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Get()
-  getAllUsers() {
+  getAllUsers(): user[] {
     return this.userService.getAllUsers();
   }
 
   @Get(':id')
-  getUserWitById(@Param('id', ParseIntPipe) id: number) {
+  getUserWitById(@Param('id', ParseIntPipe) id: number): user {
     return this.userService.getUserWitById(id);
   }
 
   @Post()
   createNewUser(@Body() data: createUserDto) {
     // console.log(data);
+        console.log("Inside the Service: createNewUser",data);
     return this.userService.createNewUser(data);
   }
 

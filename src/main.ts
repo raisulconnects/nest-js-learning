@@ -9,10 +9,13 @@ async function bootstrap() {
     new ValidationPipe({
       // Remove incoming properties that have no validation decorators
       // in the DTO.
-      // whitelist: true,
+      whitelist: true,
       // With whitelist enabled, reject extra properties instead
-      // of silently removing them.
-      // forbidNonWhitelisted: true,
+      // of silently removing them. - Shows ERROR
+      forbidNonWhitelisted: true,
+
+      // If you want that the errors don't show up to other, keep this true but for dev, keep it false
+      disableErrorMessages: false
     }),
   );
 
